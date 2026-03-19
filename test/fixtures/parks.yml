@@ -1,0 +1,23 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  external_id: 1
+  park_name: MyString
+  location_description: MyString
+  park_category: MyString
+  neighbourhood: MyString
+  total_area_in_hectares: 1.5
+  polygon: MyText
+  photographer_name: MyString
+  photographer_url: MyString
+
+two:
+  external_id: 1
+  park_name: MyString
+  location_description: MyString
+  park_category: MyString
+  neighbourhood: MyString
+  total_area_in_hectares: 1.5
+  polygon: MyText
+  photographer_name: MyString
+  photographer_url: MyString
