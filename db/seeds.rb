@@ -7,3 +7,10 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+puts "Cleaning database..."
+Park.destroy_all
+Feature.destroy_all
+ParkFeature.destroy_all
+AssetType.destroy_all
+ParkAsset.destroy_all
