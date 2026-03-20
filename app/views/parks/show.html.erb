@@ -1,10 +1,58 @@
 <h1><%= @park.park_name %></h1>
-<p>Neighbourhood: <%= @park.neighbourhood %></p>
-<p>Area: <%= @park.total_area_in_hectares %> ha</p>
+<p><strong>Category:</strong> <%= @park.park_category %></p>
+<p><strong>Location:</strong> <%= @park.location_description %></p>
+<p><strong>Neighbourhood:</strong> <%= @park.neighbourhood %></p>
+<p><strong>Total Area (ha):</strong> <%= @park.total_area_in_hectares %></p>
 
-<h3>Assets</h3>
-<ul>
-  <% @park.park_assets.each do |asset| %>
-    <li><%= asset.asset_type.name %>: <%= asset.asset_subtype || "N/A" %></li>
+<div id="map" style="height: 400px; margin-top: 20px;"></div>
+
+<!-- Google Maps JS -->
+<script async
+  src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDQX13ht_aKd5TOlXJ5wN8OVpn4BErhtvc&callback=initMap">
+</script>
+
+<script>
+function initMap() {
+  // 初始化地图，默认中心为多边形第一个点
+  var mapCenter = { lat: 49.797757, lng: -97.177372 }; // fallback
+  <% if @park.polygon.present? %>
+    <% first_coord = @park.polygon.match(/-?\d+\.\d+ -?\d+\.\d+/) %>
+    <% if first_coord %>
+      <% lng, lat = first_coord[0].split(' ') %>
+      mapCenter = { lat: <%= lat %>, lng: <%= lng %> };
+    <% end %>
   <% end %>
-</ul>
+
+  var map = new google.maps.Map(document.getElementById('map'), {
+    zoom: 15,
+    center: mapCenter
+  });
+
+  // Marker
+  var marker = new google.maps.Marker({
+    position: mapCenter,
+    map: map,
+    title: "<%= @park.park_name %>"
+  });
+
+  // Polygon
+  <% if @park.polygon.present? %>
+    var parkPaths = [];
+    <% # 去掉 MULTIPOLYGON((()) 等多余字符并拆分坐标 %>
+    <% @park.polygon.gsub(/MULTIPOLYGON\s*\(\(\(|\)\)\)|\(/,'').split(',').each do |coord| %>
+      <% lng, lat = coord.strip.split(' ') %>
+      parkPaths.push({ lat: <%= lat %>, lng: <%= lng %> });
+    <% end %>
+
+    var parkPolygon = new google.maps.Polygon({
+      paths: parkPaths,
+      strokeColor: "#FF0000",
+      strokeOpacity: 0.8,
+      strokeWeight: 2,
+      fillColor: "#FF0000",
+      fillOpacity: 0.35
+    });
+    parkPolygon.setMap(map);
+  <% end %>
+}
+</script>
