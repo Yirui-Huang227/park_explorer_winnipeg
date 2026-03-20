@@ -1,2 +1,93 @@
-<h1>About#index</h1>
-<p>Find me in app/views/about/index.html.erb</p>
+<h1>About This Project</h1>
+
+<p>
+  This web application displays information about parks in Winnipeg using multiple datasets.
+  Below are the data sources used to build this application.
+</p>
+
+<h2>1. Parks and Open Space API</h2>
+<p>
+  Source: <a href="https://data.winnipeg.ca/Parks/Parks-and-Open-Space/tx3d-pfxq/about_data" target="_blank">Parks and Open Space API</a><br>
+  This dataset provides information about public parks, including names, locations, neighbourhoods, and area measurements.
+  Each record represents a park. This dataset is used as the core <strong>parks</strong> table in the application.
+</p>
+
+<table border="1" cellpadding="5" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Column Name</th>
+      <th>API Field Name</th>
+      <th>Data Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Park ID</td><td>park_id</td><td>Number</td></tr>
+    <tr><td>Park Name</td><td>park_name</td><td>Text</td></tr>
+    <tr><td>Location Description</td><td>location_description</td><td>Text</td></tr>
+    <tr><td>Park Category</td><td>park_category</td><td>Text</td></tr>
+    <tr><td>Neighbourhood</td><td>neighbourhood</td><td>Text</td></tr>
+    <tr><td>Water Area in Hectares</td><td>water_area_in_hectares</td><td>Number</td></tr>
+    <tr><td>Land Area in Hectares</td><td>land_area_in_hectares</td><td>Number</td></tr>
+    <tr><td>Polygon</td><td>polygon</td><td>MultiPolygon</td></tr>
+    <tr><td>Total Area in Hectares</td><td>total_area_in_hectares</td><td>Number</td></tr>
+  </tbody>
+</table>
+
+<h2>2. Park Asset Inventory API</h2>
+<p>
+  Source: <a href="https://data.winnipeg.ca/Parks/Park-Asset-Inventory/dk7c-zxyd/about_data" target="_blank">Park Asset Inventory API</a><br>
+  This dataset contains detailed information about assets in parks, such as playgrounds, benches, and BBQ stations. Each record represents an individual asset.
+  It is used to create a list of asset types and associate assets with parks using a many-to-many relationship.
+</p>
+
+<table border="1" cellpadding="5" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Column Name</th>
+      <th>API Field Name</th>
+      <th>Data Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Asset ID</td><td>asset_id</td><td>Number</td></tr>
+    <tr><td>Asset Class</td><td>asset_class</td><td>Text</td></tr>
+    <tr><td>Park ID</td><td>park_id</td><td>Number</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Recreation Complex API</h2>
+<p>
+  Source: <a href="https://data.winnipeg.ca/Recreation/Recreation-Complex/bmi4-vvs2/about_data" target="_blank">Recreation Complex API</a><br>
+  Lists facilities and amenities such as arenas, libraries, spray pads, and wading pools. Each record contains boolean fields for features.
+  This dataset is transformed into a <strong>features</strong> table, where each column becomes a feature linked to parks using a many-to-many relationship.
+</p>
+
+<table border="1" cellpadding="5" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Column Name</th>
+      <th>API Field Name</th>
+      <th>Data Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Complex Name</td><td>complex_name</td><td>Text</td></tr>
+    <tr><td>Arena</td><td>arena</td><td>Checkbox</td></tr>
+    <tr><td>Community Centre</td><td>community_centre</td><td>Checkbox</td></tr>
+    <tr><td>Indoor Pool</td><td>indoor_pool</td><td>Checkbox</td></tr>
+    <tr><td>Indoor Soccer</td><td>indoor_soccer</td><td>Checkbox</td></tr>
+    <tr><td>Library</td><td>library</td><td>Checkbox</td></tr>
+    <tr><td>Outdoor Pool</td><td>outdoor_pool</td><td>Checkbox</td></tr>
+    <tr><td>Fitness Leisure Centre</td><td>fitness_leisure_centre</td><td>Checkbox</td></tr>
+    <tr><td>Skate Park</td><td>skate_park</td><td>Checkbox</td></tr>
+    <tr><td>Spray Pad</td><td>spray_pad</td><td>Checkbox</td></tr>
+    <tr><td>Wading Pool</td><td>wading_pool</td><td>Checkbox</td></tr>
+  </tbody>
+</table>
+
+<h2>4. Unsplash API (Images)</h2>
+<p>
+  The Unsplash API is used to retrieve images for each park. Images are fetched during the seeding process and stored in the database to enhance the user interface.
+</p>
+<%# 可选: 展示 ERD 图片 %>
+<%= image_tag "erd.png", alt: "ERD Diagram" %>
