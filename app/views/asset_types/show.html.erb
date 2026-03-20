@@ -1,0 +1,9 @@
+<h2><%= @asset_type.name %></h2>
+
+<ul>
+  <% @park_assets.each do |pa| %>
+    <li>
+      <%= link_to pa.park.park_name, park_path(pa.park) %>
+    </li>
+  <% end %>
+</ul>

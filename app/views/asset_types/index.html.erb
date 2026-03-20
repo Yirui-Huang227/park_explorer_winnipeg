@@ -1,0 +1,8 @@
+<h3>Assets by Type</h3>
+<ul>
+  <% @asset_types.each do |type| %>
+    <li>
+      <%= link_to type.name, asset_type_path(type) %>
+    </li>
+  <% end %>
+</ul>
