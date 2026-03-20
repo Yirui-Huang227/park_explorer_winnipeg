@@ -9,11 +9,12 @@
 #   end
 
 puts "Cleaning database..."
+ParkFeature.destroy_all
+ParkAsset.destroy_all
 Park.destroy_all
 Feature.destroy_all
-ParkFeature.destroy_all
 AssetType.destroy_all
-ParkAsset.destroy_all
+
 
 require 'csv'
 require 'parallel'
@@ -52,6 +53,15 @@ end
 
 puts "Finished creating Features!"
 
+csv_path = Rails.root.join('db/Recreation_Complex_20260319.csv')
+rows = CSV.read(csv_path, headers: true)
+
+feature_columns = [
+  'Arena', 'Community Centre', 'Indoor Pool', 'Indoor Soccer',
+  'Library', 'Outdoor Pool', 'Fitness Leisure Centre', 'Skate Park',
+  'Spray Pad', 'Wading Pool'
+]
+
 puts "Start creating ParkFeature associations..."
 
 rows.each do |row|
@@ -77,3 +87,36 @@ rows.each do |row|
 end
 
 puts "Finished creating ParkFeature associations!"
+
+file_path = Rails.root.join('db/park_assets.csv')
+
+CSV.foreach(file_path, headers: true) do |row|
+  # ===== 拼接 AssetType.name =====
+  asset_class = row['Asset Class']&.strip
+  asset_type  = row['Asset Type']&.strip
+
+  next if asset_class.blank?
+
+  full_name =
+    if asset_type.present? && asset_type != 'N/A'
+      "#{asset_class} - #{asset_type}"
+    else
+      asset_class
+    end
+
+  full_name = full_name.upcase.strip
+
+  asset_type_record = AssetType.find_or_create_by!(name: full_name)
+
+  # ===== 找 Park =====
+  park = Park.find_by(external_id: row['Park ID'])
+  next unless park
+
+  # ===== 创建关联 =====
+  ParkAsset.find_or_create_by!(
+    park: park,
+    asset_type: asset_type_record
+  )
+end
+
+puts " ParkAssets imported!"
