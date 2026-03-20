@@ -1,2 +1,10 @@
-<h1>Parks#show</h1>
-<p>Find me in app/views/parks/show.html.erb</p>
+<h1><%= @park.park_name %></h1>
+<p>Neighbourhood: <%= @park.neighbourhood %></p>
+<p>Area: <%= @park.total_area_in_hectares %> ha</p>
+
+<h3>Assets</h3>
+<ul>
+  <% @park.park_assets.each do |asset| %>
+    <li><%= asset.asset_type.name %>: <%= asset.asset_subtype || "N/A" %></li>
+  <% end %>
+</ul>
