@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_19_214846) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_19_232125) do
   create_table "asset_types", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "name"
@@ -44,6 +44,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_19_214846) do
   create_table "parks", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.integer "external_id"
+    t.string "image_path"
+    t.string "image_url"
     t.string "location_description"
     t.string "neighbourhood"
     t.string "park_category"
