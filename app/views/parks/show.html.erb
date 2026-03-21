@@ -1,10 +1,79 @@
-<h1><%= @park.park_name %></h1>
-<p><strong>Category:</strong> <%= @park.park_category %></p>
-<p><strong>Location:</strong> <%= @park.location_description %></p>
-<p><strong>Neighbourhood:</strong> <%= @park.neighbourhood %></p>
-<p><strong>Total Area (ha):</strong> <%= @park.total_area_in_hectares %></p>
+<div class="container my-5">
+  <!-- Park Header -->
+  <div class="row mb-4">
+    <div class="col">
+      <h1 class="display-4"><%= @park.park_name %></h1>
+      <p class="text-muted mb-1"><strong>Category:</strong> <%= @park.park_category %></p>
+      <p class="text-muted mb-1"><strong>Location:</strong> <%= @park.location_description %></p>
+      <p class="text-muted mb-1"><strong>Neighbourhood:</strong> <%= @park.neighbourhood %></p>
+      <p class="text-muted mb-0"><strong>Total Area (ha):</strong> <%= @park.total_area_in_hectares %></p>
+    </div>
+  </div>
 
-<div id="map" style="height: 400px; margin-top: 20px;"></div>
+  <!-- Park Image -->
+  <% if @park.image_url.present? %>
+    <div class="row mb-4">
+      <div class="col-md-8">
+        <div class="card shadow-sm">
+          <img src="<%= @park.image_path %>" class="card-img-top rounded" alt="<%= @park.park_name %>">
+          <% if @park.photographer_name.present? %>
+            <div class="card-body py-2">
+              <p class="card-text small text-muted mb-0">
+                Photo by
+                <% if @park.photographer_url.present? %>
+                  <a href="<%= @park.photographer_url %>" target="_blank"><%= @park.photographer_name %></a>
+                <% else %>
+                  <%= @park.photographer_name %>
+                <% end %>
+                on <%= link_to "Unsplash", "https://unsplash.com", target: "_blank" %>
+              </p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+
+  <!-- Asset Types & Features -->
+  <div class="row mb-4">
+    <div class="col-md-6 mb-3">
+      <h3>Asset Types</h3>
+      <% if @park.asset_types.any? %>
+        <ul class="list-group list-group-flush">
+          <% @park.asset_types.each do |asset_type| %>
+            <li class="list-group-item p-2">
+              <%= link_to asset_type.name, asset_type_path(asset_type), class: "text-decoration-none" %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="text-muted">No asset types associated with this park.</p>
+      <% end %>
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <h3>Features</h3>
+      <% if @park.features.any? %>
+        <ul class="list-group list-group-flush">
+          <% @park.features.each do |feature| %>
+            <li class="list-group-item p-2">
+              <%= link_to feature.name, feature_path(feature), class: "text-decoration-none" %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="text-muted">No features associated with this park.</p>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Map -->
+  <div class="row">
+    <div class="col">
+      <div id="map" class="rounded shadow-sm" style="height: 400px;"></div>
+    </div>
+  </div>
+</div>
 
 <!-- Google Maps JS -->
 <script async
@@ -13,7 +82,6 @@
 
 <script>
 function initMap() {
-  // 初始化地图，默认中心为多边形第一个点
   var mapCenter = { lat: 49.797757, lng: -97.177372 }; // fallback
   <% if @park.polygon.present? %>
     <% first_coord = @park.polygon.match(/-?\d+\.\d+ -?\d+\.\d+/) %>
@@ -28,17 +96,14 @@ function initMap() {
     center: mapCenter
   });
 
-  // Marker
   var marker = new google.maps.Marker({
     position: mapCenter,
     map: map,
     title: "<%= @park.park_name %>"
   });
 
-  // Polygon
   <% if @park.polygon.present? %>
     var parkPaths = [];
-    <% # 去掉 MULTIPOLYGON((()) 等多余字符并拆分坐标 %>
     <% @park.polygon.gsub(/MULTIPOLYGON\s*\(\(\(|\)\)\)|\(/,'').split(',').each do |coord| %>
       <% lng, lat = coord.strip.split(' ') %>
       parkPaths.push({ lat: <%= lat %>, lng: <%= lng %> });

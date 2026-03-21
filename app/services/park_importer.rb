@@ -12,10 +12,9 @@ class ParkImporter
     name = row['Park Name']&.strip&.squish&.titleize
     return if name.blank?
 
-    # 先查找已存在的 Park，如果不存在则初始化
     park = Park.find_or_initialize_by(park_name: name)
 
-    # 更新或设置字段
+    # attributes
     park.external_id           = row['Park ID']&.to_i
     park.location_description  = row['Location Description']&.strip
     park.park_category         = row['Park Category']&.strip
@@ -23,7 +22,7 @@ class ParkImporter
     park.total_area_in_hectares = row['Total Area in Hectares']&.to_f
     park.polygon               = row['Polygon']&.strip
 
-    # 获取随机 park 图片（如果配置了 Unsplash key）
+    # get img
     if UNSPLASH_ACCESS_KEY.present?
       photographer_name, photographer_url, image_url, image_path =
         fetch_unsplash_park_image
@@ -33,7 +32,7 @@ class ParkImporter
       park.image_path        = image_path
     end
 
-    park.save!  # 保存，无论是新建还是更新
+    park.save!  # save
   end
 
   private

@@ -1,9 +1,91 @@
-<h2><%= @asset_type.name %></h2>
+<div class="container mt-5">
 
-<ul>
-  <% @park_assets.each do |pa| %>
-    <li>
-      <%= link_to pa.park.park_name, park_path(pa.park) %>
-    </li>
-  <% end %>
-</ul>
+  <!-- Title -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="fw-bold"><%= @asset_type.name %></h1>
+
+    <%= link_to "← Back to All Facilities",
+          asset_types_path,
+          class: "btn btn-outline-secondary btn-sm" %>
+  </div>
+
+  <!-- Summary -->
+  <div class="mb-3">
+    <span class="badge bg-primary">
+      <%= @park_assets.total_count %> parks
+    </span>
+  </div>
+
+  <!-- Table -->
+  <div class="card shadow-sm">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+
+        <thead class="table-dark">
+          <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Neighbourhood</th>
+            <th>Area (ha)</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% @park_assets.each do |pa| %>
+            <% park = pa.park %>
+            <tr>
+
+              <!-- Image -->
+              <td style="width:180px;">
+                <% if park.image_url.present? %>
+                  <%= link_to park.image_url, target: "_blank" do %>
+                    <%= image_tag park.image_url,
+                      alt: park.park_name,
+                      class: "img-fluid rounded",
+                      style: "height: 100px; object-fit: cover;" %>
+                  <% end %>
+
+                  <div class="small text-muted mt-1">
+                    Photo by
+                    <%= link_to park.photographer_name, park.photographer_url, target: "_blank" %>
+                    on
+                    <%= link_to "Unsplash", "https://unsplash.com", target: "_blank" %>
+                  </div>
+                <% else %>
+                  <span class="text-muted">No image</span>
+                <% end %>
+              </td>
+
+              <!-- Name -->
+              <td>
+                <%= link_to park.park_name,
+                      park_path(park),
+                      class: "fw-semibold text-decoration-none" %>
+              </td>
+
+              <!-- Neighbourhood -->
+              <td>
+                <span class="badge bg-secondary">
+                  <%= park.neighbourhood %>
+                </span>
+              </td>
+
+              <!-- Area -->
+              <td>
+                <%= park.total_area_in_hectares %>
+              </td>
+
+            </tr>
+          <% end %>
+        </tbody>
+
+      </table>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div class="d-flex justify-content-center mt-4">
+    <%= paginate @park_assets %>
+  </div>
+
+</div>

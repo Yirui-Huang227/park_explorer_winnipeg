@@ -1,48 +1,137 @@
 <div class="container mt-5">
-<h1>All Parks</h1>
 
-<%= form_with url: parks_path, method: :get, local: true do %>
-  <%= text_field_tag :q, params[:q], placeholder: "Search parks" %>
+  <!-- Title -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="fw-bold">All Parks</h1>
+  </div>
 
-  <%= select_tag :neighbourhood, options_for_select(Park.distinct.pluck(:neighbourhood), params[:neighbourhood]), include_blank: true %>
+  <!-- Search Bar -->
+  <div class="card p-3 mb-4 shadow-sm">
+    <%= form_with url: parks_path, method: :get, local: true do %>
 
-  <%= submit_tag "Search" %>
-<% end %>
+      <div class="row g-3">
 
-<table class="table table-striped">
-  <thead>
-    <tr>
-      <th>Image</th>
-      <th>Name</th>
-      <th>Neighbourhood</th>
-      <th>Area (ha)</th>
-    </tr>
-  </thead>
-  <tbody>
-    <% @parks.each do |park| %>
-      <tr>
-        <td>
-          <% if park.image_url.present? %>
-            <%= link_to park.image_url, target: "_blank" do %>
-              <%= image_tag park.image_url, alt: park.park_name, style: "width: 150px; height: auto;" %>
-            <% end %>
-            <br>
-            <small>
-              Photo by
-              <%= link_to park.photographer_name, park.photographer_url, target: "_blank" %>
-              on <%= link_to "Unsplash", "https://unsplash.com", target: "_blank" %>
-            </small>
-          <% else %>
-            No image
+        <!-- Search -->
+        <div class="col-md-4">
+          <%= text_field_tag :q, params[:q],
+                placeholder: "Search parks",
+                class: "form-control" %>
+        </div>
+
+        <!-- Neighbourhood -->
+        <div class="col-md-3">
+          <%= select_tag :neighbourhood,
+                options_for_select(Park.distinct.pluck(:neighbourhood).sort, params[:neighbourhood]),
+                include_blank: "All Neighbourhoods",
+                class: "form-select" %>
+        </div>
+
+        <!-- Feature -->
+        <div class="col-md-3">
+          <%= select_tag :feature_id,
+                options_for_select(Feature.pluck(:name, :id), params[:feature_id]),
+                include_blank: "All Features",
+                class: "form-select" %>
+        </div>
+
+        <!-- Submit -->
+        <div class="col-md-2 d-grid">
+          <%= submit_tag "Search", class: "btn btn-primary" %>
+        </div>
+
+      </div>
+
+      <!-- Asset Types -->
+      <div class="mt-4">
+        <label class="form-label fw-bold">Park Facilities</label>
+
+        <div class="row">
+          <% AssetType.all.each do |type| %>
+            <div class="col-md-3 col-6">
+              <div class="form-check">
+                <%= check_box_tag "asset_type_ids[]",
+                      type.id,
+                      params[:asset_type_ids]&.include?(type.id.to_s),
+                      class: "form-check-input",
+                      id: "asset_type_#{type.id}" %>
+
+                <%= label_tag "asset_type_#{type.id}",
+                      type.name,
+                      class: "form-check-label" %>
+              </div>
+            </div>
           <% end %>
-        </td>
-        <td><%= link_to park.park_name, park_path(park) %></td>
-        <td><%= park.neighbourhood %></td>
-        <td><%= park.total_area_in_hectares %></td>
-      </tr>
-    <% end %>
-  </tbody>
-</table>
+        </div>
+      </div>
 
-<%= paginate @parks %>
+    <% end %>
+  </div>
+
+  <!-- Table -->
+  <div class="card shadow-sm">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Neighbourhood</th>
+            <th>Area (ha)</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% @parks.each do |park| %>
+            <tr>
+
+              <!-- Img -->
+              <td style="width:180px;">
+                <% if park.image_url.present? %>
+                  <%= link_to park.image_url, target: "_blank" do %>
+                    <%= image_tag park.image_url,
+                      alt: park.park_name,
+                      class: "img-fluid rounded",
+                      style: "height: 100px; object-fit: cover;" %>
+                  <% end %>
+
+                  <div class="small text-muted mt-1">
+                    Photo by
+                    <%= link_to park.photographer_name, park.photographer_url, target: "_blank" %>
+                    on
+                    <%= link_to "Unsplash", "https://unsplash.com", target: "_blank" %>
+                  </div>
+                <% else %>
+                  <span class="text-muted">No image</span>
+                <% end %>
+              </td>
+
+              <!-- Name -->
+              <td>
+                <%= link_to park.park_name, park_path(park), class: "fw-semibold text-decoration-none" %>
+              </td>
+
+              <!-- Neighbourhood -->
+              <td>
+                <span class="badge bg-secondary">
+                  <%= park.neighbourhood %>
+                </span>
+              </td>
+
+              <!-- Area -->
+              <td>
+                <%= park.total_area_in_hectares %>
+              </td>
+
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Pages -->
+  <div class="d-flex justify-content-center mt-4">
+    <%= paginate @parks %>
+  </div>
+
 </div>

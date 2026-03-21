@@ -4,7 +4,12 @@ class AssetTypesController < ApplicationController
   end
 
   def show
-    @asset_type = AssetType.find(params[:id])
-    @park_assets = @asset_type.park_assets.includes(:park)
+  @asset_type = AssetType.find(params[:id])
+
+  @park_assets = @asset_type
+                    .park_assets
+                    .includes(:park)
+                    .page(params[:page])
+                    .per(10)
   end
 end

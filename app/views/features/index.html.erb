@@ -1,0 +1,33 @@
+<div class="container mt-5">
+
+  <!-- Title -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="fw-bold">Features Available in All Parks</h1>
+  </div>
+
+  <!-- Card -->
+  <div class="card shadow-sm">
+    <div class="list-group list-group-flush">
+
+      <% @features.each do |type| %>
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+
+          <!-- Name -->
+          <div>
+            <%= link_to type.name,
+                  feature_path(type),
+                  class: "fw-semibold text-decoration-none" %>
+          </div>
+
+          <!-- Count -->
+          <span class="badge bg-secondary">
+            <%= type.parks.count %> parks
+          </span>
+
+        </div>
+      <% end %>
+
+    </div>
+  </div>
+
+</div>

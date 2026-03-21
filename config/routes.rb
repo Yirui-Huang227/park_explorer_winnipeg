@@ -1,10 +1,13 @@
 Rails.application.routes.draw do
+  get "features/index"
+  get "features/show"
   get "asset_types/index"
   get "asset_types/show"
   root "parks#index"
   get "about", to: "about#index"
   resources :parks, only: [:index, :show]
   resources :asset_types, only: [:index, :show]
+  resources :features, only: [:index, :show]
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
