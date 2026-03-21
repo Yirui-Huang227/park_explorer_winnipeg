@@ -1,7 +1,18 @@
+<div class="container mt-5">
 <h1>All Parks</h1>
+
+<%= form_with url: parks_path, method: :get, local: true do %>
+  <%= text_field_tag :q, params[:q], placeholder: "Search parks" %>
+
+  <%= select_tag :neighbourhood, options_for_select(Park.distinct.pluck(:neighbourhood), params[:neighbourhood]), include_blank: true %>
+
+  <%= submit_tag "Search" %>
+<% end %>
+
 <table class="table table-striped">
   <thead>
     <tr>
+      <th>Image</th>
       <th>Name</th>
       <th>Neighbourhood</th>
       <th>Area (ha)</th>
@@ -10,6 +21,21 @@
   <tbody>
     <% @parks.each do |park| %>
       <tr>
+        <td>
+          <% if park.image_url.present? %>
+            <%= link_to park.image_url, target: "_blank" do %>
+              <%= image_tag park.image_url, alt: park.park_name, style: "width: 150px; height: auto;" %>
+            <% end %>
+            <br>
+            <small>
+              Photo by
+              <%= link_to park.photographer_name, park.photographer_url, target: "_blank" %>
+              on <%= link_to "Unsplash", "https://unsplash.com", target: "_blank" %>
+            </small>
+          <% else %>
+            No image
+          <% end %>
+        </td>
         <td><%= link_to park.park_name, park_path(park) %></td>
         <td><%= park.neighbourhood %></td>
         <td><%= park.total_area_in_hectares %></td>
@@ -17,4 +43,6 @@
     <% end %>
   </tbody>
 </table>
+
 <%= paginate @parks %>
+</div>

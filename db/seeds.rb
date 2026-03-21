@@ -20,7 +20,7 @@ require 'csv'
 require 'parallel'
 require_relative '../app/services/park_importer'
 
-csv_path = Rails.root.join('db/parks.csv')
+csv_path = Rails.root.join('db/Parks_and_Open_Space_20260318.csv')
 
 rows = []
 CSV.foreach(csv_path, headers: true) do |row|
@@ -35,7 +35,7 @@ end
 
 puts "Finished importing parks with random Unsplash 'park' images!"
 
-csv_path = Rails.root.join('db/Recreation_Complex_20260319.csv')
+csv_path = Rails.root.join('db/Recreation_Complex_20260318.csv')
 rows = CSV.read(csv_path, headers: true)
 
 
@@ -53,7 +53,7 @@ end
 
 puts "Finished creating Features!"
 
-csv_path = Rails.root.join('db/Recreation_Complex_20260319.csv')
+csv_path = Rails.root.join('db/Recreation_Complex_20260318.csv')
 rows = CSV.read(csv_path, headers: true)
 
 feature_columns = [
@@ -88,7 +88,7 @@ end
 
 puts "Finished creating ParkFeature associations!"
 
-file_path = Rails.root.join('db/park_assets.csv')
+file_path = Rails.root.join('db/Park_Asset_Inventory_20260318.csv')
 
 CSV.foreach(file_path, headers: true) do |row|
   # ===== 拼接 AssetType.name =====
