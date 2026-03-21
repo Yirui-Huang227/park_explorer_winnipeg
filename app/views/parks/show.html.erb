@@ -37,7 +37,7 @@
   <!-- Asset Types & Features -->
   <div class="row mb-4">
     <div class="col-md-6 mb-3">
-      <h3>Asset Types</h3>
+      <h3>Facilities Available in This Park</h3>
       <% if @park.asset_types.any? %>
         <ul class="list-group list-group-flush">
           <% @park.asset_types.each do |asset_type| %>
@@ -47,12 +47,12 @@
           <% end %>
         </ul>
       <% else %>
-        <p class="text-muted">No asset types associated with this park.</p>
+        <p class="text-muted">No facilities in this park.</p>
       <% end %>
     </div>
 
     <div class="col-md-6 mb-3">
-      <h3>Features</h3>
+      <h3>Features Available in This Park</h3>
       <% if @park.features.any? %>
         <ul class="list-group list-group-flush">
           <% @park.features.each do |feature| %>
@@ -62,7 +62,7 @@
           <% end %>
         </ul>
       <% else %>
-        <p class="text-muted">No features associated with this park.</p>
+        <p class="text-muted">No features in this park.</p>
       <% end %>
     </div>
   </div>
@@ -70,6 +70,7 @@
   <!-- Map -->
   <div class="row">
     <div class="col">
+      <h3>Location</h3>
       <div id="map" class="rounded shadow-sm" style="height: 400px;"></div>
     </div>
   </div>
